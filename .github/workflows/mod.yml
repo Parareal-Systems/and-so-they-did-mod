@@ -1,0 +1,100 @@
+# Looks after this mod:
+#   1. In a new repository made from the template, it gives the mod the name of the repository, once.
+#   2. Every change is checked, by the rules of the game. What is wrong shows up beside the line.
+#   3. A new version in mod.json becomes a release, with the .zip that the game takes.
+# Nothing is released while the maker or the license in mod.json is still to be filled in.
+
+name: Mod
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mod-${{ github.ref }}
+
+jobs:
+  start:
+    # The first run of a repository, and not in the template itself
+    if: github.run_number == 1 && github.event_name == 'push' && !github.event.repository.is_template
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - name: Give the mod its name
+        env:
+          REPOSITORY: ${{ github.event.repository.name }}
+          OWNER: ${{ github.repository_owner }}
+          PAGE: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          if ! grep -q '"my_first_mod"' mod.json; then echo "It has one."; exit 0; fi
+          name=$(echo "$REPOSITORY" | tr '_-' '  ' | sed -E 's/\b(.)/\u\1/g')
+          ./mod start "$name" --maker "$OWNER" --page "$PAGE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "Call it $name"
+          git push -q
+
+  check:
+    needs: start
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      release: ${{ steps.new.outputs.release }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.start.result == 'success' && github.ref || '' }} # with the name it has just been given
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - name: Check the mod
+        id: mod
+        run: ./mod check
+      - name: Is this version new?
+        id: new
+        if: github.ref == 'refs/heads/main' && steps.mod.outputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ steps.mod.outputs.version }}
+        run: |
+          if gh release view "$VERSION" > /dev/null 2>&1; then
+            echo "Version $VERSION is out already. To publish, raise \"version\" in mod.json." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "release=$VERSION" >> "$GITHUB_OUTPUT"
+          fi
+
+  release:
+    needs: check
+    if: ${{ !failure() && !cancelled() && needs.check.outputs.release != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - run: ./mod pack
+      - name: Publish the version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.check.outputs.release }}
+        run: gh release create "$VERSION" dist/*.zip --target "$GITHUB_SHA" --title "$VERSION" --generate-notes

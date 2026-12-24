@@ -1,0 +1,14 @@
+{
+  // Something to buy in build mode. Its model lies beside this file: basket.glb
+  "id": "my_first_mod.basket",
+  // Actions find an object by its tags. Any word will do, as long as the action has the same
+  "tags": ["juggling"],
+  // Width and depth in cells of half a meter, and the height in meters
+  "size": [1, 1],
+  "height": 0.4,
+  "shelf": "fun",
+  "price": 35,
+  "looks": 1,
+  // Where somebody stands to use it, in cells from its corner: here in front of it
+  "spots": [{"at": [0.5, 1.5], "from": [[0.5, 1.5]]}]
+}

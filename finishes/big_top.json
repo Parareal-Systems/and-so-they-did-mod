@@ -1,0 +1,9 @@
+{
+  // A wallpaper. A picture beside it, big_top.webp or big_top.png, would show one square meter of it
+  "id": "my_first_mod.big_top",
+  "floor": false,
+  "color": "c4574a",
+  "pattern": "stripes",
+  "price": 9,
+  "looks": 3
+}

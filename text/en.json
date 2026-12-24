@@ -1,0 +1,13 @@
+{
+  // Every word that players see. The first part says what it is for, and the rest is the id
+  "action.my_first_mod.juggle": "Juggle",
+  "finish.my_first_mod.big_top": "Circus stripes",
+  "object.my_first_mod.basket": "Juggling balls",
+  "skill.my_first_mod.juggling": "Juggling",
+  "skill.my_first_mod.juggling.it": "juggling",
+  "topic.my_first_mod.three_balls": "whether anybody can learn to juggle",
+  "topic.my_first_mod.three_balls.0": "everybody can who doesn't mind picking up balls",
+  "topic.my_first_mod.three_balls.1": "it is never too late to try",
+  "topic.my_first_mod.three_balls.2": "some people simply have the hands for it",
+  "topic.my_first_mod.three_balls.3": "three balls are two too many"
+}

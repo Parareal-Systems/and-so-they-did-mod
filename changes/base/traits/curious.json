@@ -1,0 +1,4 @@
+{
+  // A change to a file of the game says only what is different. The rest of the trait stays as it is
+  "likes": {"my_first_mod.juggle": 1.4}
+}

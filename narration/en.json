@@ -1,0 +1,7 @@
+{
+  // What the player can type for it: "Sam juggles until midnight" is found under "juggle"
+  "id": "my_first_mod.en",
+  "orders": {
+    "my_first_mod.juggle": ["juggle", "practice juggling", "throw ball in air"]
+  }
+}

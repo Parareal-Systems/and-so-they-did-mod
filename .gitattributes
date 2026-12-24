@@ -1,0 +1,8 @@
+* text=auto
+mod text eol=lf
+mod.cmd text eol=crlf
+*.dll binary
+*.glb binary
+*.png binary
+*.jpg binary
+*.webp binary

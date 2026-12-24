@@ -1,0 +1,13 @@
+{
+  // Something to talk about. Each view has its words in text/en.json, in the same order
+  "id": "my_first_mod.three_balls",
+  "actions": ["base.chat"],
+  "views": [
+    // Who has practiced sees it like this
+    {"skills": ["my_first_mod.juggling"]},
+    {"traits": ["base.curious", "base.late_starter"]},
+    {"traits": ["base.proud", "base.stubborn"]},
+    // And everybody else like that
+    {}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  // The card of the mod. Every mod has one. The guide "Your first mod" explains each line
+  "id": "my_first_mod",
+  "name": "My first mod",
+  "version": "1.0",
+  "maker": "Your name",
+  "license": "not decided yet",
+  "format": 1,
+  "about": "A basket of juggling balls, and people who can't leave them alone."
+}

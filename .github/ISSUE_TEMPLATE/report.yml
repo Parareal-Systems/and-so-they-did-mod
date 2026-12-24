@@ -1,0 +1,24 @@
+name: Something is wrong
+description: The mod doesn't work, looks odd, or has something in it that shouldn't be there
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+      description: What did you do, what happened, and what should have happened?
+    validations:
+      required: true
+  - type: textarea
+    id: lines
+    attributes:
+      label: What does the game say?
+      description: Copy the red and yellow lines under this mod from the page for mods, if there are any.
+  - type: input
+    id: version
+    attributes:
+      label: Which version of the mod?
+      description: It stands beside its name in the list.
+  - type: input
+    id: others
+    attributes:
+      label: Which other mods are on?

@@ -1,0 +1,16 @@
+{
+  // Something to do at an object with the tag "juggling"
+  "id": "my_first_mod.juggle",
+  "at": ["juggling"],
+  "minutes": 25,
+  // It takes the whole person: nobody juggles and talks on the phone
+  "body": ["legs", "hands", "eyes"],
+  "light": "needs",
+  // People with a trait that likes playful things do it more often
+  "tags": ["active", "playful"],
+  "fills": {"fun": 17},
+  "skill": "my_first_mod.juggling",
+  "feeling": {"mood": "happy", "strength": 3, "minutes": 60},
+  // It looks like dancing, and has the same picture
+  "like": "base.dance"
+}
