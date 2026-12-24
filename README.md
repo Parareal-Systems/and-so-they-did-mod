@@ -46,4 +46,4 @@ Remove this part when you have done what it says.
 
 On Windows it is `mod check`, or `.\mod check` in PowerShell.
 
-The small mod in this template is in the public domain (CC0 1.0). Use it for anything, without naming anybody.
+The small mod in this template is in the public domain (CC0 1.0). Use it for anything, without naming anybody. The folder `_tools` is not: it belongs to Parareal Systems, and is here for making mods.
